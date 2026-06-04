@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: rehab-backend
+    restart: always
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./backend/data:/app/data
+    environment:
+      - TZ=Asia/Shanghai
+    networks:
+      - rehab-network
+
+  frontend:
+    build: ./frontend
+    container_name: rehab-frontend
+    restart: always
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+    environment:
+      - TZ=Asia/Shanghai
+    networks:
+      - rehab-network
+
+networks:
+  rehab-network:
+    driver: bridge
